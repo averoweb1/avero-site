@@ -10,7 +10,8 @@
 <meta property="og:title" content="AVERO Web — сайты, боты, карточки товаров">
 <meta property="og:description" content="Закажи сайт, бота или карточки. Приведи друга и получи бонус.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://YOURNAME.github.io/YOURREPO/og.png">
+<meta property="og:url" content="https://averoweb1.github.io/avero-site/">
+<meta property="og:image" content="https://averoweb1.github.io/avero-site/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -143,6 +144,7 @@ footer strong{display:flex;align-items:center;gap:10px;font-size:22px;letter-spa
 .toast.show{transform:translate(-50%,0);opacity:1}
 .up{position:fixed;bottom:26px;right:26px;width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--paper);border:0;cursor:pointer;font-size:20px;opacity:0;visibility:hidden;transition:.3s;z-index:900}
 .up.show{opacity:1;visibility:visible}
+@media(min-width:901px){.sets .card h3{min-height:2.6em}}
 @media(max-width:900px){.grid,.steps,.two{grid-template-columns:1fr}.box{padding:20px}}
 @media(max-width:800px){
  nav{display:none}.burger{display:block}
@@ -188,7 +190,7 @@ footer strong{display:flex;align-items:center;gap:10px;font-size:22px;letter-spa
 <section id="services" class="alt">
   <h2 class="reveal">Что я делаю</h2>
   <p class="sub reveal">Помогаю идеям выглядеть современно. Работаю один, поэтому отвечаю лично.</p>
-  <div class="list reveal"><div>Создаю несложные сайты</div><div>Разрабатываю простых Telegram-ботов</div><div>Делаю карточки товаров</div></div>
+  <div class="list reveal"><div>Создаю несложные сайты</div><div>Разрабатываю простые Telegram-боты</div><div>Делаю карточки товаров</div></div>
 </section>
 
 <section id="process">
@@ -220,14 +222,14 @@ footer strong{display:flex;align-items:center;gap:10px;font-size:22px;letter-spa
 
   <h2 class="reveal" style="margin-top:70px">Тарифы для карточек</h2>
   <p class="sub reveal">Наборы для Ozon, WB и Яндекс Маркета. Видео — обзор товара или анимация.</p>
-  <div class="grid reveal">
-    <div class="card"><h3>Обычная</h3><div class="price pv" data-p="1000"></div>
+  <div class="grid sets reveal">
+    <div class="card"><h3>Обычная презентация</h3><div class="price pv" data-p="1000"></div>
       <ul><li>3 обычные карточки</li><li>Без обработки фото</li></ul>
       <button class="btn" onclick="openTariff('Обычная презентация',1000)">Выбрать ↗</button></div>
-    <div class="card pop"><div class="pbadge">Выбор клиентов</div><h3>Стандартная</h3><div class="price pv" data-p="4200"></div>
+    <div class="card pop"><div class="pbadge">Выбор клиентов</div><h3>Стандартная презентация</h3><div class="price pv" data-p="4200"></div>
       <ul><li>5 карточек с обработкой</li><li>Без видео</li><li><strong>С видео: <span class="pv" data-p="5500"></span></strong></li></ul>
       <button class="btn solid" onclick="openTariff('Стандартная презентация',4200)">Выбрать ↗</button></div>
-    <div class="card"><h3>Максимальная</h3><div class="price pv" data-p="6000"></div>
+    <div class="card"><h3>Максимальная презентация</h3><div class="price pv" data-p="6000"></div>
       <ul><li>7 карточек с обработкой и текстом</li><li>Без видео</li><li><strong>С видео: <span class="pv" data-p="7500"></span></strong></li></ul>
       <button class="btn" onclick="openTariff('Максимальная презентация',6000)">Выбрать ↗</button></div>
   </div>
@@ -480,7 +482,7 @@ function closeM(id){ $(id).classList.remove('on'); }
 
 /* Прайс-лист */
 function priceText(){
-  return 'САЙТЫ:\nПростой — 5 000 ₽\nС анимациями и заявками — 9 000 ₽\nПод ключ — 20 000 ₽\n\nTELEGRAM-БОТЫ:\nПростой — 3 000 ₽\nС заявками — 5 000 ₽\nС заявками и админкой — 9 000 ₽\n\nКАРТОЧКИ ТОВАРОВ (за шт.):\nОбычная — 400 ₽\nС обработкой фото — 900 ₽\nС хорошим текстом — 1 000 ₽\nКаждая карточка, начиная со второй, дешевле на 100 ₽\n\nНАБОРЫ КАРТОЧЕК:\nОбычная (3 шт.) — 1 000 ₽\nСтандартная (5 шт.) — 4 200 ₽, с видео — 5 500 ₽\nМаксимальная (7 шт.) — 6 000 ₽, с видео — 7 500 ₽\n\nУСЛОВИЯ:\nПредоплата 50%, файлы отдаю после полной оплаты. Бесплатные правки 3 дня.' +
+  return 'САЙТЫ:\nПростой — 5 000 ₽\nС анимациями и заявками — 9 000 ₽\nПод ключ — 20 000 ₽\n\nTELEGRAM-БОТЫ:\nПростой — 3 000 ₽\nС заявками — 5 000 ₽\nС заявками и админкой — 9 000 ₽\n\nКАРТОЧКИ ТОВАРОВ (за шт.):\nОбычная — 400 ₽\nС обработкой фото — 900 ₽\nС хорошим текстом — 1 000 ₽\nКаждая карточка, начиная со второй, дешевле на 100 ₽\n\nНАБОРЫ КАРТОЧЕК:\nОбычная презентация (3 шт.) — 1 000 ₽\nСтандартная презентация (5 шт.) — 4 200 ₽, с видео — 5 500 ₽\nМаксимальная презентация (7 шт.) — 6 000 ₽, с видео — 7 500 ₽\n\nУСЛОВИЯ:\nПредоплата 50%, файлы отдаю после полной оплаты. Бесплатные правки 3 дня.' +
     (saleOn() ? '\n\n' + cur.note : '') +
     '\n\nTelegram: https://t.me/' + TG;
 }
