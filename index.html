@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://formsubmit.co https://*.formsubmit.co; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://formsubmit.co; object-src 'none'; base-uri 'none'">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -553,15 +553,11 @@ $('lead').addEventListener('submit', function(e){
       'Сообщение': message,
       'Пришёл по ссылке друга (ref)': lsGet('avero_from') || '—'
     })
-  }).then(function(r){
-    return r.text().then(function(t){
-      var d = null; try { d = JSON.parse(t); } catch(x){}
-      if (!r.ok || (d && (d.success === 'false' || d.success === false))) { var er = new Error('rejected'); er.rejected = true; throw er; }
-      toast('Заявка отправлена. Скоро отвечу'); $('lead').reset();
-    });
-  }).catch(function(err){
-    if (err && err.rejected) toast('Не получилось отправить. Напиши мне в Telegram');
-    else toast('Не удалось подтвердить отправку, но заявка могла дойти. Если я не отвечу за день, напиши мне в Telegram');
+  }).then(function(r){ return r.json(); }).then(function(d){
+    if (d.success === 'true' || d.success === true) { toast('Заявка отправлена. Скоро отвечу'); $('lead').reset(); }
+    else throw new Error();
+  }).catch(function(){
+    toast('Не удалось подтвердить отправку. Если я не отвечу за день, напиши мне в Telegram');
   }).then(function(){ btn.disabled = false; btn.textContent = 'Отправить заявку ↗'; });
 });
 
