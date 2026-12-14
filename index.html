@@ -3,8 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://formsubmit.co; object-src 'none'; base-uri 'none'">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23050505'/%3E%3Ctext x='32' y='44' font-size='30' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3EAV%3C/text%3E%3C/svg%3E">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://formsubmit.co https://*.formsubmit.co; object-src 'none'; base-uri 'none'">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>AVERO Web — сайты, Telegram-боты, карточки товаров</title>
 <meta name="description" content="AVERO Web: делаю сайты, Telegram-ботов и карточки товаров для маркетплейсов. Понятные цены, оплата 50/50.">
 <meta property="og:title" content="AVERO Web — сайты, боты, карточки товаров">
@@ -212,10 +214,10 @@ footer strong{display:flex;align-items:center;gap:10px;font-size:22px;letter-spa
       <ul><li>Сайт-визитка (1 стр.)</li><li>Адаптация под ПК и телефон</li><li>Кнопка связи в Telegram</li></ul>
       <button class="btn" onclick="openTariff('Минимум',5000)">Выбрать ↗</button></div>
     <div class="card pop"><div class="pbadge">Выбор клиентов</div><h3>Стандарт</h3><div class="price pv" data-p="10000"></div>
-      <ul><li>Всё из «Минимум»</li><li>Сайт до 3 страниц</li><li>Простой Telegram-бот</li><li>Форма заявки</li></ul>
+      <ul><li>Сайт до 3 страниц</li><li>Адаптация под ПК и телефон</li><li>Кнопка связи в Telegram</li><li>Форма заявки</li><li>Простой Telegram-бот</li></ul>
       <button class="btn solid" onclick="openTariff('Стандарт',10000)">Выбрать ↗</button></div>
     <div class="card"><h3>Максимум</h3><div class="price pv" data-p="20000"></div>
-      <ul><li>Всё из «Стандарт»</li><li>5 карточек для маркетплейсов</li><li>Настройка бота (меню, уведомления)</li><li>Помощь с текстами</li></ul>
+      <ul><li>Сайт до 3 страниц</li><li>Адаптация под ПК и телефон</li><li>Кнопка связи в Telegram</li><li>Форма заявки</li><li>Простой Telegram-бот с настройкой: меню и уведомления</li><li>5 карточек для маркетплейсов</li><li>Помощь с текстами</li></ul>
       <button class="btn" onclick="openTariff('Максимум',20000)">Выбрать ↗</button></div>
   </div>
   <p class="hint">Это примеры. Можно заказать только то, что нужно вам.</p>
@@ -551,11 +553,15 @@ $('lead').addEventListener('submit', function(e){
       'Сообщение': message,
       'Пришёл по ссылке друга (ref)': lsGet('avero_from') || '—'
     })
-  }).then(function(r){ return r.json(); }).then(function(d){
-    if (d.success === 'true' || d.success === true) { toast('Заявка отправлена. Скоро отвечу'); $('lead').reset(); }
-    else throw new Error();
-  }).catch(function(){
-    toast('Не получилось отправить. Напиши мне в Telegram');
+  }).then(function(r){
+    return r.text().then(function(t){
+      var d = null; try { d = JSON.parse(t); } catch(x){}
+      if (!r.ok || (d && (d.success === 'false' || d.success === false))) { var er = new Error('rejected'); er.rejected = true; throw er; }
+      toast('Заявка отправлена. Скоро отвечу'); $('lead').reset();
+    });
+  }).catch(function(err){
+    if (err && err.rejected) toast('Не получилось отправить. Напиши мне в Telegram');
+    else toast('Не удалось подтвердить отправку, но заявка могла дойти. Если я не отвечу за день, напиши мне в Telegram');
   }).then(function(){ btn.disabled = false; btn.textContent = 'Отправить заявку ↗'; });
 });
 
