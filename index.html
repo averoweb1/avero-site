@@ -325,7 +325,7 @@ footer strong{display:flex;align-items:center;gap:10px;font-size:22px;letter-spa
         <input name="email" type="email" inputmode="email" required maxlength="80" autocomplete="email" placeholder="name@example.com"></label>
       <label class="fld">Что нужно сделать
         <textarea name="message" required maxlength="1500"></textarea></label>
-      <button class="btn solid" id="leadBtn" type="submit">Отправить заявку ↗</button>
+      <div class="row"><button class="btn solid" id="leadBtn" type="submit">Отправить заявку ↗</button><a class="btn tgb" id="leadTg" hidden target="_blank" rel="noopener">Отправить в Telegram</a></div>
       <p class="hint">Отправляя заявку, вы соглашаетесь, что имя, телефон и почта используются только для связи по заказу.</p>
     </form>
   </div>
@@ -376,7 +376,8 @@ if (inRef) lsSet('avero_from', inRef);
 function refTag(){ var r = lsGet('avero_from'); return r ? '\nПришёл по ссылке друга (ref=' + r + ')' : ''; }
 function tgUrl(t){ return 'https://t.me/' + TG + '?text=' + encodeURIComponent(t + refTag()); }
 
-function toast(m){ var t=$('toast'); t.textContent=m; t.classList.add('show'); setTimeout(function(){ t.classList.remove('show'); },2600); }
+var toastTimer;
+function toast(m, ms){ var t=$('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.classList.remove('show'); }, ms||2600); }
 function copy(text, okMsg){
   function fallback(){
     var i=document.createElement('input'); i.value=text; document.body.appendChild(i); i.select();
@@ -539,7 +540,7 @@ $('lead').addEventListener('submit', function(e){
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { toast('Проверь адрес электронной почты'); return; }
   if (!message) { toast('Напиши, что нужно сделать'); return; }
   if (!okHost) { toast('Форма заработает после публикации сайта'); return; }
-  var btn = $('leadBtn'); btn.disabled = true; btn.textContent = 'Отправляю…';
+  var btn = $('leadBtn'); btn.disabled = true; btn.textContent = 'Отправляю…'; var httpCode = 0;
   fetch('https://formsubmit.co/ajax/' + FORM_EMAIL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -553,11 +554,14 @@ $('lead').addEventListener('submit', function(e){
       'Сообщение': message,
       'Пришёл по ссылке друга (ref)': lsGet('avero_from') || '—'
     })
-  }).then(function(r){ return r.json(); }).then(function(d){
-    if (d.success === 'true' || d.success === true) { toast('Заявка отправлена. Скоро отвечу'); $('lead').reset(); }
+  }).then(function(r){ httpCode = r.status; return r.json(); }).then(function(d){
+    if (d.success === 'true' || d.success === true) { toast('Заявка отправлена. Скоро отвечу'); $('lead').reset(); $('leadTg').hidden = true; }
     else throw new Error();
   }).catch(function(){
-    toast('Не удалось подтвердить отправку. Если я не отвечу за день, напиши мне в Telegram');
+    var why = httpCode ? ' (код ответа ' + httpCode + ')' : ' (нет связи с сервером)';
+    var txt = 'Здравствуйте! Заявка с сайта.\nИмя: ' + name + '\nТелефон: +' + d + '\nПочта: ' + email + (order ? '\nТариф/расчёт: ' + order : '') + '\nЧто нужно: ' + message;
+    $('leadTg').href = tgUrl(txt); $('leadTg').hidden = false;
+    toast('Не удалось отправить на почту' + why + '. Нажми «Отправить в Telegram» под формой', 7000);
   }).then(function(){ btn.disabled = false; btn.textContent = 'Отправить заявку ↗'; });
 });
 
